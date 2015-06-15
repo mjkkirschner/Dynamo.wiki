@@ -1,0 +1,76 @@
+
+####Warning####
+
+*The command line interface for Dynamo is still being developed and reviewed, it has not yet been   pulled into DynamoCore and remains a branch project at the time of this writing (June,12,2015). Just be aware of this if you build functionality that relies on it.* 
+
+####What
+ The command line interface for Dynamo lets a user or another application interact with the Dynamo evaluation model by invoking DynamoSandbox.exe with a command string. This might look something like:
+ 
+    C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn"
+ 
+ This command will tell Dynamo to open the specificed file at *"C:\someReallyCoolDynamoFile.Dyn"*, without drawing any UI, and then run it. Dynamo will then exit when the graph has completed running. 
+
+####Why 
+ You might want to control Dynamo from the command line for various reasons, these might include: 
+ 
+ * Automating many Dynamo runs
+ * Testing of Dynamo Graphs
+ * Running a sequence of Dynamo graphs in a specific order
+ * Writing another program to control and automate the running of Dynamo graphs and do cool things with the results of those compuations
+ 
+ 
+####How
+
+**/o** you can open dynamo pointing to a .dyn,  in a headless mode that will run the graph.
+
+    C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn"
+    
+**/p** can point to a “presets file” or another .dyn that has an PresetsModel xml element that stores PresetState elements, this will append states from one file to another so many states do not need to be stored in the original .dyn.
+    
+        C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn"
+
+**/s** can either be set to the state name or **“all”**, this will cause dynamo to iterate through all the states, and then run the graph for each state.
+
+     C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "state1"
+     
+    or
+     
+          C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all"
+
+**/v** can be used when Dynamo is running in a headless mode, this flag will iterate all nodes in the graph and dump their output values to a simple xml file. Because the **/s** flag can force Dynamo to run multiple graph evaluations, the output file will hold values for each evaluation that occurs.
+    
+        C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all" /v "C:\output.xml"
+        
+The xml output file would have the form:
+    
+    <evaluations>
+        <evaluation0>
+            <Node guid="e2a6a828-19cb-40ab-b36c-cde2ebab1ed3">
+                <output0 value="str" />
+            </Node>
+            <Node guid="67139026-e3a5-445c-8ba5-8a28be5d1be0">
+                <output0 value="C:\Users\Dale\state1.txt" />
+            </Node>
+            <Node guid="579ebcb8-dc60-4faa-8fd0-cb361443ed94">
+                <output0 value="null" />
+            </Node>
+        </evaluation0>
+        <evaluation1>
+            <Node guid="e2a6a828-19cb-40ab-b36c-cde2ebab1ed3">
+                <output0 value="str" />
+            </Node>
+            <Node guid="67139026-e3a5-445c-8ba5-8a28be5d1be0">
+                <output0 value="C:\Users\Dale\state2.txt" />
+            </Node>
+            <Node guid="579ebcb8-dc60-4faa-8fd0-cb361443ed94">
+                <output0 value="null" />
+            </Node>
+        </evaluation1>
+    </evaluations>
+
+You can use this file to lookup a node's output values by its ID. For example, in the above output file, we can see that one node has changed its value from "C:\Users\Dale\state1.txt" to 
+"C:\Users\Dale\state2.txt".
+
+currently this code is hosted here:
+
+https://github.com/holyjewsus/Dynamo/tree/commandLineFlag
