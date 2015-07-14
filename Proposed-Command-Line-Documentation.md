@@ -6,7 +6,7 @@
 ####What
  The command line interface for Dynamo lets a user or another application interact with the Dynamo evaluation model by invoking DynamoSandbox.exe with a command string. This might look something like:
  
-    C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn"
+    C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn"
  
  This command will tell Dynamo to open the specificed file at *"C:\someReallyCoolDynamoFile.Dyn"*, without drawing any UI, and then run it. Dynamo will then exit when the graph has completed running. 
 
@@ -23,23 +23,23 @@
 
 **/o** you can open dynamo pointing to a .dyn,  in a headless mode that will run the graph.
 
-    C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn"
+    C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn"
     
 **/p** can point to a “presets file” or another .dyn that has an PresetsModel xml element that stores PresetState elements, this will append states from one file to another so many states do not need to be stored in the original .dyn.
     
-        C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn"
+        C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn"
 
 **/s** can either be set to the state name or **“all”**, this will cause dynamo to iterate through all the states, and then run the graph for each state.
 
-     C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "state1"
+     C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "state1"
      
     or
      
-          C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all"
+          C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all"
 
 **/v** can be used when Dynamo is running in a headless mode, this flag will iterate all nodes in the graph and dump their output values to a simple xml file. Because the **/s** flag can force Dynamo to run multiple graph evaluations, the output file will hold values for each evaluation that occurs.
     
-        C:\DynamoSandbox.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all" /v "C:\output.xml"
+        C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all" /v "C:\output.xml"
         
 The xml output file would have the form:
     
@@ -71,6 +71,33 @@ The xml output file would have the form:
 You can use this file to lookup a node's output values by its ID. For example, in the above output file, we can see that one node has changed its value from "C:\Users\Dale\state1.txt" to 
 "C:\Users\Dale\state2.txt".
 
+**/h** use this to get a list of the possible options
+
+    C:\Users\Mike>Y:\Dynamo\bin\AnyCPU\Debug\DynamoCLI.exe -h
+options:
+   
+     
+      -o, -O=VALUE               OpenFilePath, Instruct Dynamo to open headless
+                               and run a dyn file at this path
+      -c, -C=VALUE               CommandFilePath, Instruct Dynamo to open a
+                               commandfile and run the commands it contains at
+                               this path,this option is only supported when run
+                               from DynamoSandbox
+      -l, -L=VALUE               Running Dynamo under a different locale
+                               setting this option is only supported when run
+                               from DynamoSandbox
+      -p, -P=VALUE               PresetFile, Instruct Dynamo to import the
+                               presets at this path into the opened .dyn
+      -s, -S=VALUE               PresetStateID, Instruct Dynamo to set the graph
+                               to the specified preset by name,this can be set
+                               to a statename or 'all', which will evaluate all
+                               states in the dyn
+      -v, -V=VALUE               Verbose, Instruct Dynamo to output all
+                               evalautions it performs to an xml file at this
+                               path
+      -h, -H, --help             Get some help
+
+
 currently this code is hosted here:
 
-https://github.com/holyjewsus/Dynamo/tree/commandLineFlag
+https://github.com/holyjewsus/Dynamo/tree/DynamoCLI
