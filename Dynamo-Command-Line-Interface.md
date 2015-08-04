@@ -1,8 +1,4 @@
 
-####Warning####
-
-*The command line interface for Dynamo is still being developed and reviewed, it has not yet been   pulled into DynamoCore and remains a branch project at the time of this writing (June,12,2015). Just be aware of this if you build functionality that relies on it.* 
-
 
       -o, -O=VALUE               OpenFilePath, Instruct Dynamo to open headless
                                and run a dyn file at this path
