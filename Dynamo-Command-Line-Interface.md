@@ -46,10 +46,10 @@
  You might want to control Dynamo from the command line for various reasons, these might include: 
  
  * Automating many Dynamo runs
- * Testing of Dynamo Graphs
+ * Testing of Dynamo Graphs (also look at -c when using DynamoSandbox)
  * Running a sequence of Dynamo graphs in a specific order
  * Writing batch files that run multiple command line executions
- * Writing another program to control and automate the running of Dynamo graphs and do cool things with the results of those compuations
+ * Writing another program to control and automate the running of Dynamo graphs and do cool things with the results of those computations
  
  
 ####How
