@@ -3,10 +3,36 @@
 
 *The command line interface for Dynamo is still being developed and reviewed, it has not yet been   pulled into DynamoCore and remains a branch project at the time of this writing (June,12,2015). Just be aware of this if you build functionality that relies on it.* 
 
+
+      -o, -O=VALUE               OpenFilePath, Instruct Dynamo to open headless
+                               and run a dyn file at this path
+
+      -c, -C=VALUE               CommandFilePath, Instruct Dynamo to open a
+                               commandfile and run the commands it contains at
+                               this path,this option is only supported when run
+                               from DynamoSandbox
+
+      -l, -L=VALUE               Running Dynamo under a different locale
+                               setting
+ 
+      -p, -P=VALUE               PresetFile, Instruct Dynamo to import the
+                               presets at this path into the opened .dyn
+
+      -s, -S=VALUE               PresetStateID, Instruct Dynamo to set the graph
+                               to the specified preset by name,this can be set
+                               to a statename or 'all', which will evaluate all
+                               states in the .dyn
+
+      -v, -V=VALUE               Verbose, Instruct Dynamo to output all
+                               evalautions it performs to an xml file at this
+                               path
+
+      -h, -H, --help             Get some help
+
 ####What
  The command line interface for Dynamo is command line application which can be accessed through the DynamoCLI.exe application. This application lets a user or another application interact with the Dynamo evaluation model by invoking DynamoCLI.exe with a command string. This might look something like:
  
-    C:program files\Dynamo.8\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn"
+    C:\program files\Dynamo 0.8\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn"
  
  This command will tell Dynamo to open the specificed file at *"C:\someReallyCoolDynamoFile.Dyn"*, without drawing any UI, and then run it. Dynamo will then exit when the graph has completed running. 
 
@@ -32,28 +58,30 @@
  
 ####How
 
-**/o** you can open dynamo pointing to a .dyn,  in a headless mode that will run the graph.
+`-o /o` you can open dynamo pointing to a .dyn,  in a headless mode that will run the graph.
 
-    C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn"
+    C:\program files\Dynamo 0.8\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn"
     
-**/p** can point to a “presets file” or another .dyn that has an PresetsModel xml element that stores PresetState elements, this will append states from one file to another so many states do not need to be stored in the original .dyn.
+`-p /p` can point to a “presets file” or another .dyn that has an presets in it, this will append states from the specified presets source file to the opened destination file so many states do not need to be stored in the original .dyn.
     
-        C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn"
+        C:\program files\Dynamo 0.8\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn"
 
-**/s** can either be set to the state name or **“all”**, this will cause dynamo to iterate through all the states, and then run the graph for each state.
+In the example above `someReallyCoolDynamoFile.Dyn` is the destination file, as this is the file we have instructed the CLI to open. `aFileWithPresetsInIt.dyn` is the source file, which we are extracting presets out of.  We then import these presets into the destination file.
 
-     C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "state1"
+`-s /s` can either be set to the preset name or `“all”`, this will cause dynamo to iterate through all the currently loaded presets, and then run the graph for each preset.
+
+     C:\program files\Dynamo 0.8\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "state1"
      
     or
      
-          C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all"
+          C:\program files\Dynamo 0.8\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all"
 
-**/v** can be used when Dynamo is running in a headless mode, this flag will iterate all nodes in the graph and dump their output values to a simple xml file. Because the **/s** flag can force Dynamo to run multiple graph evaluations, the output file will hold values for each evaluation that occurs.
+`-v /v` can be used when Dynamo is running in a headless mode (when we have used `-o` to open a file), this flag will iterate all nodes in the graph and dump their output values to a simple xml file. Because the `/s` flag can force Dynamo to run multiple graph evaluations, the output file will hold values for each evaluation that occurs.
     
         C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all" /v "C:\output.xml"
         
 The xml output file would have the form:
-    
+```xml
     <evaluations>
         <evaluation0>
             <Node guid="e2a6a828-19cb-40ab-b36c-cde2ebab1ed3">
@@ -78,37 +106,17 @@ The xml output file would have the form:
             </Node>
         </evaluation1>
     </evaluations>
+```
+
 
 You can use this file to lookup a node's output values by its ID. For example, in the above output file, we can see that one node has changed its value from "C:\Users\Dale\state1.txt" to 
 "C:\Users\Dale\state2.txt".
 
-**/h** use this to get a list of the possible options
+####Note:
+A potential bug is being investigated with incorrect outputs for nodes that return lists.
+
+`-h /h` use this to get a list of the possible options
 
     C:\Users\Mike>Y:\Dynamo\bin\AnyCPU\Debug\DynamoCLI.exe -h
-options:
    
      
-      -o, -O=VALUE               OpenFilePath, Instruct Dynamo to open headless
-                               and run a dyn file at this path
-
-      -c, -C=VALUE               CommandFilePath, Instruct Dynamo to open a
-                               commandfile and run the commands it contains at
-                               this path,this option is only supported when run
-                               from DynamoSandbox
-
-      -l, -L=VALUE               Running Dynamo under a different locale
-                               setting
- 
-      -p, -P=VALUE               PresetFile, Instruct Dynamo to import the
-                               presets at this path into the opened .dyn
-
-      -s, -S=VALUE               PresetStateID, Instruct Dynamo to set the graph
-                               to the specified preset by name,this can be set
-                               to a statename or 'all', which will evaluate all
-                               states in the .dyn
-
-      -v, -V=VALUE               Verbose, Instruct Dynamo to output all
-                               evalautions it performs to an xml file at this
-                               path
-
-      -h, -H, --help             Get some help
