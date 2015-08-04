@@ -78,7 +78,7 @@ In the example above `someReallyCoolDynamoFile.Dyn` is the destination file, as 
 
 `-v /v` can be used when Dynamo is running in a headless mode (when we have used `-o` to open a file), this flag will iterate all nodes in the graph and dump their output values to a simple xml file. Because the `/s` flag can force Dynamo to run multiple graph evaluations, the output file will hold values for each evaluation that occurs.
     
-        C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all" /v "C:\output.xml"
+        C:\program files\Dynamo 0.8\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn" /p "C:\aFileWithPresetsInIt.dyn" /s "all" /v "C:\output.xml"
         
 The xml output file would have the form:
 ```xml
@@ -117,6 +117,6 @@ A potential bug is being investigated with incorrect outputs for nodes that retu
 
 `-h /h` use this to get a list of the possible options
 
-    C:\Users\Mike>Y:\Dynamo\bin\AnyCPU\Debug\DynamoCLI.exe -h
+    C:\program files\Dynamo 0.8\DynamoCLI.exe -h
    
      
