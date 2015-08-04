@@ -4,11 +4,21 @@
 *The command line interface for Dynamo is still being developed and reviewed, it has not yet been   pulled into DynamoCore and remains a branch project at the time of this writing (June,12,2015). Just be aware of this if you build functionality that relies on it.* 
 
 ####What
- The command line interface for Dynamo lets a user or another application interact with the Dynamo evaluation model by invoking DynamoSandbox.exe with a command string. This might look something like:
+ The command line interface for Dynamo is command line application which can be accessed through the DynamoCLI.exe application. This application lets a user or another application interact with the Dynamo evaluation model by invoking DynamoCLI.exe with a command string. This might look something like:
  
-    C:\DynamoCLI.exe /o "C:\someReallyCoolDynamoFile.Dyn"
+    C:program files\Dynamo.8\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn"
  
  This command will tell Dynamo to open the specificed file at *"C:\someReallyCoolDynamoFile.Dyn"*, without drawing any UI, and then run it. Dynamo will then exit when the graph has completed running. 
+
+####Important Notes
+
+* The preferred method of interacting with DynamoCLI is through a command prompt interface.
+* At this time you will need to run DynamoCLI from its install location inside the Dynamo.8 folder. The CLI needs access to the same .dlls as Dynamo so it should not be moved.
+* You should be able to execute graphs that are currently open in Dynamo, but this may cause unintended side effects.
+* All file paths are fully dos compliant so relative and fully qualified paths should work, but be sure to enclose your paths in quotes *"C:path\to\file.dyn"* 
+* DynamoCLI is new functionality and currently in flux: the CLI loads only a subset of standard Dynamo libraries at this time, note this if a graph does not execute correctly. These libraries are specified [here](https://github.com/DynamoDS/Dynamo/blob/master/src/DynamoApplications/PathResolvers.cs) 
+* currently no std output is provided if no errors are encountered, the CLI will simply exit after the run completes.
+ 
 
 ####Why 
  You might want to control Dynamo from the command line for various reasons, these might include: 
@@ -16,6 +26,7 @@
  * Automating many Dynamo runs
  * Testing of Dynamo Graphs
  * Running a sequence of Dynamo graphs in a specific order
+ * Writing batch files that run multiple command line executions
  * Writing another program to control and automate the running of Dynamo graphs and do cool things with the results of those compuations
  
  
@@ -79,25 +90,25 @@ options:
      
       -o, -O=VALUE               OpenFilePath, Instruct Dynamo to open headless
                                and run a dyn file at this path
+
       -c, -C=VALUE               CommandFilePath, Instruct Dynamo to open a
                                commandfile and run the commands it contains at
                                this path,this option is only supported when run
                                from DynamoSandbox
+
       -l, -L=VALUE               Running Dynamo under a different locale
-                               setting this option is only supported when run
-                               from DynamoSandbox
+                               setting
+ 
       -p, -P=VALUE               PresetFile, Instruct Dynamo to import the
                                presets at this path into the opened .dyn
+
       -s, -S=VALUE               PresetStateID, Instruct Dynamo to set the graph
                                to the specified preset by name,this can be set
                                to a statename or 'all', which will evaluate all
-                               states in the dyn
+                               states in the .dyn
+
       -v, -V=VALUE               Verbose, Instruct Dynamo to output all
                                evalautions it performs to an xml file at this
                                path
+
       -h, -H, --help             Get some help
-
-
-currently this code is hosted here:
-
-https://github.com/holyjewsus/Dynamo/tree/DynamoCLI
