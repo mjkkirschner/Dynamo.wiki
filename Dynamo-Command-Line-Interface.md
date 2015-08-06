@@ -28,7 +28,7 @@
 ####What
 The Command Line Interface (DynamoCLI) is a supplement to DynamoSandbox. it is a dos/terminal command line utility designed to provide the convenience of command line arguments to run Dynamo. In its first implementation it does not run standalone, it must be run from the folder where the Dynamo binaries reside, as it depends on the same core DLLs as the Sandbox. It can not interoperate with other builds of Dynamo.
 
-There are four ways to run CLI: from a Dos prompt, from Dos batch files (with no limitations) and as a Windows desktop shortcut whose properties are modified to accomodate the specified command line (give example of syntax for that with a snap). The Dos filespec can be fully qualified or relative, and mapped drives and url syntax is supported as well. It can also be built with Mono and run on linux or mac.
+There are four ways to run CLI: from a Dos prompt, from Dos batch files, and as a Windows desktop shortcut whose path is modified to include the specified command line flags. The Dos filespec can be fully qualified or relative, and mapped drives and url syntax is supported as well. It can also be built with Mono and run on linux or mac from the terminal.
 
 Dynamo packages are supported by the utility, however you can not load custom nodes (dyf) only standalone graphs (dyn).
 
@@ -46,7 +46,7 @@ The CLI can be accessed through the DynamoCLI.exe application. This application 
 * At this time you will need to run DynamoCLI from its install location inside the Dynamo.8 folder. The CLI needs access to the same .dlls as Dynamo so it should not be moved.
 * You should be able to execute graphs that are currently open in Dynamo, but this may cause unintended side effects.
 * All file paths are fully dos compliant so relative and fully qualified paths should work, but be sure to enclose your paths in quotes *"C:path\to\file.dyn"* 
-* DynamoCLI is new functionality and currently in flux: the CLI loads only a subset of standard Dynamo libraries at this time, note this if a graph does not execute correctly. These libraries are specified [here](https://github.com/DynamoDS/Dynamo/blob/master/src/DynamoApplications/PathResolvers.cs) 
+* DynamoCLI is new functionality and currently in flux: the **CLI loads only a subset** of standard Dynamo libraries at this time, note this if a graph does not execute correctly. These libraries are specified [here](https://github.com/DynamoDS/Dynamo/blob/master/src/DynamoApplications/PathResolvers.cs) 
 * currently no std output is provided if no errors are encountered, the CLI will simply exit after the run completes.
  
 
