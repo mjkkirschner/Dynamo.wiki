@@ -26,7 +26,15 @@
       -h, -H, --help             Get some help
 
 ####What
- The command line interface for Dynamo is command line application which can be accessed through the DynamoCLI.exe application. This application lets a user or another application interact with the Dynamo evaluation model by invoking DynamoCLI.exe with a command string. This might look something like:
+The Command Line Interface (DynamoCLI) is a supplement to DynamoSandbox. it is a dos/terminal command line utility designed to provide the convenience of command line arguments to run Dynamo. In its first implementation it does not run standalone, it must be run from the folder where the Dynamo binaries reside, as it depends on the same core DLLs as the Sandbox. It can not interoperate with other builds of Dynamo.
+
+There are four ways to run CLI: from a Dos prompt, from Dos batch files (with no limitations) and as a Windows desktop shortcut whose properties are modified to accomodate the specified command line (give example of syntax for that with a snap). The Dos filespec can be fully qualified or relative, and mapped drives and url syntax is supported as well. It can also be built with Mono and run on linux or mac.
+
+Dynamo packages are supported by the utility, however you can not load custom nodes (dyf) only standalone graphs (dyn).
+
+In preliminary testing the CLI utility supports localized versions of Windows and you can specify filespec arguments with upper Ascii characters.
+
+The CLI can be accessed through the DynamoCLI.exe application. This application lets a user or another application interact with the Dynamo evaluation model by invoking DynamoCLI.exe with a command string. This might look something like:
  
     C:\program files\Dynamo 0.8\DynamoCLI.exe -o "C:\someReallyCoolDynamoFile.Dyn"
  
